@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LKPD Interaktif - Konflik Antar Ras | Sosiologi SMA</title>
+<style>
+  /* ====== RESET & BASE ====== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 30%, #fbcfe8 70%, #bae6fd 100%);
+    background-attachment: fixed;
+    color: #1f2937;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  /* ====== FLOATING SHAPES ====== */
+  .floating-shapes {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: float 15s infinite ease-in-out;
+  }
+  .shape-1 { width: 120px; height: 120px; background: #fbbf24; top: 10%; left: 5%; animation-delay: 0s; }
+  .shape-2 { width: 80px; height: 80px; background: #f472b6; top: 60%; left: 80%; animation-delay: 3s; }
+  .shape-3 { width: 100px; height: 100px; background: #60a5fa; top: 80%; left: 15%; animation-delay: 6s; }
+  .shape-4 { width: 60px; height: 60px; background: #34d399; top: 25%; left: 85%; animation-delay: 9s; }
+  .shape-5 { width: 90px; height: 90px; background: #a78bfa; top: 45%; left: 50%; animation-delay: 12s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+    25% { transform: translateY(-30px) translateX(20px) rotate(90deg); }
+    50% { transform: translateY(-50px) translateX(-20px) rotate(180deg); }
+    75% { transform: translateY(-20px) translateX(30px) rotate(270deg); }
+  }
+
+  /* ====== CONTAINER ====== */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ====== HEADER ====== */
+  .header {
+    background: linear-gradient(135deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
+    border-radius: 24px;
+    padding: 40px 30px;
+    color: white;
+    box-shadow: 0 20px 50px rgba(236, 72, 153, 0.3);
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    animation: slideDown 0.7s ease-out;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60%; left: -10%;
+    width: 250px; height: 250px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+  }
+  .header-content { position: relative; z-index: 2; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    line-height: 1.2;
+  }
+  .header .subtitle {
+    font-size: 1.05rem;
+    opacity: 0.95;
+    margin-bottom: 15px;
+  }
+  .header .info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+  }
+  .info-pill {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .info-pill strong { color: #fef3c7; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ====== INTRO CARD ====== */
+  .intro-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-left: 6px solid #f59e0b;
+    animation: fadeIn 0.8s ease-out;
+  }
+  .intro-card h2 {
+    color: #db2777;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .intro-card p { line-height: 1.7; color: #4b5563; font-size: 0.95rem; }
+  .intro-card .emoji { font-size: 1.5rem; }
+
+  /* ====== STUDENT INFO FORM ====== */
+  .student-form {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    animation: fadeIn 0.9s ease-out;
+  }
+  .student-form h2 {
+    color: #7c3aed;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 6px;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: all 0.3s;
+  }
+  .form-group input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+  }
+
+  /* ====== QUESTION CARD ====== */
+  .question-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    animation: fadeIn 1s ease-out;
+  }
+  .question-card.answered-correct { border-color: #10b981; background: linear-gradient(135deg, #ffffff 0%, #d1fae5 100%); }
+  .question-card.answered-wrong { border-color: #ef4444; background: linear-gradient(135deg, #ffffff 0%, #fee2e2 100%); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .question-number {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    color: white;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+  }
+  .question-text {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: #fafafa;
+    position: relative;
+  }
+  .option:hover:not(.disabled) {
+    background: #fef3c7;
+    border-color: #fbbf24;
+    transform: translateX(5px);
+  }
+  .option.selected {
+    background: linear-gradient(135deg, #ddd6fe, #fbcfe8);
+    border-color: #8b5cf6;
+  }
+  .option.correct {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    border-color: #10b981;
+  }
+  .option.wrong {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    border-color: #ef4444;
+  }
+  .option.disabled { cursor: not-allowed; }
+
+  .option-letter {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #6b7280;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    transition: all 0.25s;
+  }
+  .option.selected .option-letter { background: #8b5cf6; color: white; border-color: #8b5cf6; }
+  .option.correct .option-letter { background: #10b981; color: white; border-color: #10b981; }
+  .option.wrong .option-letter { background: #ef4444; color: white; border-color: #ef4444; }
+
+  .option-text { flex: 1; font-size: 0.95rem; color: #374151; }
+  .option-icon {
+    width: 24px; height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .option.correct .option-icon, .option.wrong .option-icon { opacity: 1; }
+
+  .explanation {
+    margin-top: 15px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-left: 4px solid #f59e0b;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: #78350f;
+    line-height: 1.6;
+    display: none;
+    animation: slideIn 0.4s ease-out;
+  }
+  .explanation.show { display: block; }
+  .explanation strong { color: #92400e; }
+  @keyframes slideIn {
+    from { opacity: 0; max-height: 0; }
+    to { opacity: 1; max-height: 500px; }
+  }
+
+  /* ====== ACTION BUTTONS ====== */
+  .action-section {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+    margin: 5px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
+    background-size: 200% 200%;
+    color: white;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+    animation: gradientShift 4s ease infinite;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(236, 72, 153, 0.5); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-secondary {
+    background: white;
+    color: #8b5cf6;
+    border: 2px solid #8b5cf6;
+  }
+  .btn-secondary:hover { background: #8b5cf6; color: white; }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* ====== RESULT MODAL ====== */
+  .result-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    animation: fadeInModal 0.3s;
+  }
+  .result-modal.show { display: flex; }
+  @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+
+  .result-content {
+    background: white;
+    border-radius: 24px;
+    padding: 35px 30px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .result-emoji {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: bounce 1s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .result-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .result-score-circle {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: conic-gradient(#10b981 0deg, #10b981 var(--score-deg), #e5e7eb var(--score-deg), #e5e7eb 360deg);
+    animation: rotateIn 1s ease-out;
+  }
+  @keyframes rotateIn {
+    from { transform: rotate(-180deg) scale(0); opacity: 0; }
+    to { transform: rotate(0) scale(1); opacity: 1; }
+  }
+  .result-score-inner {
+    width: 130px; height: 130px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .result-score-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1f2937;
+    line-height: 1;
+  }
+  .result-score-label {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 4px;
+  }
+  .result-details {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 20px 0;
+    text-align: left;
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.95rem;
+    color: #78350f;
+  }
+  .result-row strong { color: #92400e; }
+  .result-message {
+    font-size: 1rem;
+    color: #4b5563;
+    margin: 15px 0;
+    line-height: 1.6;
+  }
+  .btn-close {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: white;
+    padding: 12px 36px;
+  }
+  .btn-close:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4); }
+
+  /* ====== FOOTER ====== */
+  .footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #6b7280;
+    font-size: 0.85rem;
+  }
+  .footer strong { color: #ec4899; }
+
+  /* ====== PROGRESS BAR ====== */
+  .progress-section {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: #4b5563;
+    font-weight: 600;
+  }
+  .progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
+    background-size: 200% 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    animation: gradientShift 3s ease infinite;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Background Shapes -->
+<div class="floating-shapes">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="shape shape-4"></div>
+  <div class="shape shape-5"></div>
+</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <span class="badge">📚 LEMBAR KERJA PESERTA DIDIK</span>
+      <h1>🌍 Konflik Antar Ras</h1>
+      <p class="subtitle">Sosiologi Kelas XI & XII SMA — Memahami Dinamika Sosial & Hubungan Antarkelompok</p>
+      <div class="info-row">
+        <div class="info-pill">📖 <strong>Mata Pelajaran:</strong> Sosiologi</div>
+        <div class="info-pill">🎯 <strong>Topik:</strong> Konflik Sosial</div>
+        <div class="info-pill">⏱️ <strong>Waktu:</strong> 15 Menit</div>
+        <div class="info-pill">📝 <strong>Soal:</strong> 5 Pilihan Ganda</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <h2><span class="emoji">💡</span> Tujuan Pembelajaran</h2>
+    <p>
+      Setelah mengerjakan LKPD ini, diharapkan siswa mampu <strong>memahami konsep konflik antar ras</strong>,
+      mengidentifikasi <strong>penyebab dan dampak konflik</strong>, serta mengenal <strong>upaya resolusi konflik</strong>
+      dalam konteks kehidupan bermasyarakat yang majemuk di Indonesia dan dunia.
+    </p>
+  </div>
+
+  <!-- STUDENT INFO -->
+  <div class="student-form">
+    <h2><span class="emoji">✏️</span> Identitas Siswa</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Ketik nama kamu..." />
+      </div>
+      <div class="form-group">
+        <label for="kelas">Kelas</label>
+        <input type="text" id="kelas" placeholder="Contoh: XI IPS 2" />
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-section">
+    <div class="progress-header">
+      <span>📊 Progres Pengerjaan</span>
+      <span id="progressText">0 / 5 soal</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="questionsContainer"></div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-section">
+    <button class="btn btn-primary" id="btnCheck" onclick="checkScore()">
+      🎯 Cek Nilai
+    </button>
+    <button class="btn btn-secondary" onclick="resetQuiz()">
+      🔄 Mulai Ulang
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>© 2025 <strong>LKPD Interaktif Sosiologi</strong> — Dibuat untuk Pembelajaran Siswa SMA 🌟</p>
+  </div>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="result-modal" id="resultModal">
+  <div class="result-content">
+    <div class="result-emoji" id="resultEmoji">🎉</div>
+    <h2 class="result-title" id="resultTitle">Hasil Nilaimu</h2>
+    <div class="result-score-circle" id="scoreCircle">
+      <div class="result-score-inner">
+        <div class="result-score-value" id="scoreValue">0</div>
+        <div class="result-score-label">dari 100</div>
+      </div>
+    </div>
+    <div class="result-details">
+      <div class="result-row"><span>👤 Nama:</span><strong id="resultName">-</strong></div>
+      <div class="result-row"><span>🏫 Kelas:</span><strong id="resultClass">-</strong></div>
+      <div class="result-row"><span>✅ Benar:</span><strong id="resultCorrect">0</strong></div>
+      <div class="result-row"><span>❌ Salah:</span><strong id="resultWrong">0</strong></div>
+      <div class="result-row"><span>📅 Tanggal:</span><strong id="resultDate">-</strong></div>
+    </div>
+    <p class="result-message" id="resultMessage"></p>
+    <button class="btn btn-close" onclick="closeResult()">Tutup ✨</button>
+  </div>
+</div>
+
+<script>
+  // ====== DATA SOAL ======
+  const questions = [
+    {
+      q: "Konflik antar ras adalah bentuk konflik sosial yang terjadi karena adanya perbedaan...",
+      options: [
+        { letter: "A", text: "Pekerjaan dan penghasilan", value: "B" },
+        { letter: "B", text: "Ciri fisik, keturunan, dan identitas biologis", value: "A" },
+        { letter: "C", text: "Agama dan kepercayaan", value: "C" },
+        { letter: "D", text: "Pendapat politik", value: "D" },
+        { letter: "E", text: "Daerah tempat tinggal", value: "E" }
+      ],
+      correct: "A",
+      explanation: "Konflik antar ras (racial conflict) terjadi karena perbedaan ciri fisik, keturunan, dan identitas biologis yang dianggap membentuk kelompok ras berbeda, seperti konflik antara ras kulit putih dan kulit hitam di Afrika Selatan era apartheid."
+    },
+    {
+      q: "Salah satu contoh konflik antar ras yang paling dikenal di dunia adalah sistem Apartheid di Afrika Selatan, yang terjadi pada tahun...",
+      options: [
+        { letter: "A", text: "1900-1920", value: "A" },
+        { letter: "B", text: "1948-1994", value: "B" },
+        { letter: "C", text: "2000-2010", value: "C" },
+        { letter: "D", text: "1850-1870", value: "D" },
+        { letter: "E", text: "1960-1970", value: "E" }
+      ],
+      correct: "B",
+      explanation: "Apartheid di Afrika Selatan berlangsung dari 1948 hingga 1994. Sistem ini memisahkan hak-hak sipil berdasarkan warna kulit, di mana kelompok kulit hitam (mayoritas) ditindas oleh minoritas kulit putih."
+    },
+    {
+      q: "Faktor utama penyebab konflik antar ras menurut perspektif sosiologi adalah...",
+      options: [
+        { letter: "A", text: "Perbedaan cuaca dan iklim", value: "A" },
+        { letter: "B", text: "Diskriminasi, prasangka (prejudice), dan ketidaksetaraan sumber daya", value: "B" },
+        { letter: "C", text: "Kurangnya makanan", value: "C" },
+        { letter: "D", text: "Jarak geografis yang jauh", value: "D" },
+        { letter: "E", text: "Tidak adanya teknologi", value: "E" }
+      ],
+      correct: "B",
+      explanation: "Menurut sosiologi, konflik antar ras terutama disebabkan oleh prasangka sosial, stereotip, diskriminasi struktural, dan perebutan sumber daya (resources) yang tidak merata antar kelompok ras."
+    },
+    {
+      q: "Peristiwa konflik rasial yang terjadi di Los Angeles, Amerika Serikat pada tahun 1992 dipicu oleh...",
+      options: [
+        { letter: "A", text: "Kenaikan harga BBM", value: "A" },
+        { letter: "B", text: "Pembebasan polisi yang memukuli warga kulit hitam Rodney King", value: "B" },
+        { letter: "C", text: "Pemilihan presiden", value: "C" },
+        { letter: "D", text: "Bencana alam gempa bumi", value: "D" },
+        { letter: "E", text: "Pemberontakan militer", value: "E" }
+      ],
+      correct: "B",
+      explanation: "Kerusuhan Los Angeles 1992 dipicu oleh vonis bebas polisi yang memukuli Rodney King (warga kulit hitam) yang terekam kamera. Insiden ini meledak menjadi kerusuhan rasial besar yang menewaskan 53 orang."
+    },
+    {
+      q: "Upaya yang paling tepat untuk menyelesaikan konflik antar ras secara damai adalah...",
+      options: [
+        { letter: "A", text: "Memisahkan kelompok ras yang berbeda", value: "A" },
+        { letter: "B", text: "Mendukung salah satu kelompok ras untuk menang", value: "B" },
+        { letter: "C", text: "Dialog, rekonsiliasi, dan penguatan hukum anti-diskriminasi", value: "C" },
+        { letter: "D", text: "Menghindari semua bentuk interaksi antar ras", value: "D" },
+        { letter: "E", text: "Membatasi akses pendidikan", value: "E" }
+      ],
+      correct: "C",
+      explanation: "Resolusi konflik antar ras yang efektif dilakukan melalui dialog antar kelompok, rekonsiliasi, penguatan regulasi anti-diskriminasi, pendidikan multikultural, dan promosi kesetaraan hak sipil bagi semua ras."
+    }
+  ];
+
+  // ====== STATE ======
+  const userAnswers = new Array(questions.length).fill(null);
+
+  // ====== RENDER SOAL ======
+  function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    questions.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `q${idx}`;
+      card.innerHTML = `
+        <div class="question-header">
+          <div class="question-number">${idx + 1}</div>
+          <div class="question-text">${item.q}</div>
+        </div>
+        <div class="options" id="opts${idx}">
+          ${item.options.map(opt => `
+            <div class="option" data-value="${opt.value}" onclick="selectOption(${idx}, '${opt.value}')">
+              <div class="option-letter">${opt.letter}</div>
+              <div class="option-text">${opt.text}</div>
+              <div class="option-icon"></div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="explanation" id="expl${idx}"></div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // ====== PILIH JAWABAN ======
+  function selectOption(qIdx, value) {
+    const card = document.getElementById(`q${qIdx}`);
+    if (card.classList.contains('answered-correct') || card.classList.contains('answered-wrong')) return;
+
+    userAnswers[qIdx] = value;
+    const options = document.querySelectorAll(`#opts${qIdx} .option`);
+    options.forEach(opt => {
+      opt.classList.remove('selected');
+      if (opt.dataset.value === value) opt.classList.add('selected');
+    });
+    updateProgress();
+  }
+
+  // ====== UPDATE PROGRESS ======
+  function updateProgress() {
+    const answered = userAnswers.filter(a => a !== null).length;
+    const total = questions.length;
+    const pct = (answered / total) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `${answered} / ${total} soal`;
+  }
+
+  // ====== CEK NILAI ======
+  function checkScore() {
+    const nama = document.getElementById('nama').value.trim();
+    const kelas = document.getElementById('kelas').value.trim();
+
+    if (!nama || !kelas) {
+      alert('⚠️ Mohon isi nama dan kelas terlebih dahulu!');
+      return;
+    }
+
+    const answered = userAnswers.filter(a => a !== null).length;
+    if (answered < questions.length) {
+      const yakin = confirm(`Kamu baru menjawab ${answered} dari ${questions.length} soal. Yakin ingin cek nilai sekarang?`);
+      if (!yakin) return;
+    }
+
+    let correct = 0;
+    let wrong = 0;
+    questions.forEach((item, idx) => {
+      const card = document.getElementById(`q${idx}`);
+      const options = document.querySelectorAll(`#opts${idx} .option`);
+      const expl = document.getElementById(`expl${idx}`);
+
+      options.forEach(opt => {
+        opt.classList.add('disabled');
+        const val = opt.dataset.value;
+        const icon = opt.querySelector('.option-icon');
+        if (val === item.correct) {
+          opt.classList.add('correct');
+          icon.textContent = '✓';
+        } else if (val === userAnswers[idx]) {
+          opt.classList.add('wrong');
+          icon.textContent = '✗';
+        }
+      });
+
+      if (userAnswers[idx] === item.correct) {
+        correct++;
+        card.classList.add('answered-correct');
+      } else {
+        wrong++;
+        card.classList.add('answered-wrong');
+      }
+
+      expl.innerHTML = `<strong>💡 Pembahasan:</strong> ${item.explanation}`;
+      expl.classList.add('show');
+    });
+
+    // Hitung skor (jika ada soal yang tidak dijawab, dihitung salah)
+    const totalQuestions = questions.length;
+    const score = Math.round((correct / totalQuestions) * 100);
+
+    // Tampilkan modal hasil
+    showResult(nama, kelas, correct, wrong, score);
+  }
+
+  // ====== TAMPILKAN HASIL ======
+  function showResult(nama, kelas, correct, wrong, score) {
+    document.getElementById('resultName').textContent = nama;
+    document.getElementById('resultClass').textContent = kelas;
+    document.getElementById('resultCorrect').textContent = correct + ' soal';
+    document.getElementById('resultWrong').textContent = wrong + ' soal';
+
+    const today = new Date();
+    const dateStr = today.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('resultDate').textContent = dateStr;
+
+    // Animate score
+    animateScore(score);
+
+    // Set circle gradient
+    const deg = (score / 100) * 360;
+    document.getElementById('scoreCircle').style.setProperty('--score-deg', deg + 'deg');
+
+    // Set emoji & message
+    const emojiEl = document.getElementById('resultEmoji');
+    const titleEl = document.getElementById('resultTitle');
+    const messageEl = document.getElementById('resultMessage');
+
+    if (score === 100) {
+      emojiEl.textContent = '🏆';
+      titleEl.textContent = 'SEMPURNA!';
+      messageEl.textContent = 'Luar biasa! Kamu benar-benar menguasai materi Konflik Antar Ras dengan sangat baik. Terus pertahankan prestasimu! 🌟';
+    } else if (score >= 80) {
+      emojiEl.textContent = '🎉';
+      titleEl.textContent = 'Hebat!';
+      messageEl.textContent = 'Pemahamanmu tentang konflik antar ras sudah sangat baik! Sedikit lagi menuju sempurna. 💪';
+    } else if (score >= 60) {
+      emojiEl.textContent = '😊';
+      titleEl.textContent = 'Bagus!';
+      messageEl.textContent = 'Pemahamanmu cukup baik. Yuk, pelajari lagi materi tentang konflik antar ras untuk hasil yang lebih maksimal! 📚';
+    } else if (score >= 40) {
+      emojiEl.textContent = '🙂';
+      titleEl.textContent = 'Cukup';
+      messageEl.textContent = 'Masih perlu belajar lagi nih. Coba baca ulang materi tentang konflik antar ras dan kerjakan ulang ya! 💡';
+    } else {
+      emojiEl.textContent = '💪';
+      titleEl.textContent = 'Ayo Semangat!';
+      messageEl.textContent = 'Jangan berkecil hati! Pelajari kembali materinya dan coba lagi. Kamu pasti bisa! 🚀';
+    }
+
+    document.getElementById('resultModal').classList.add('show');
+  }
+
+  // ====== ANIMASI SCORE ======
+  function animateScore(target) {
+    const scoreEl = document.getElementById('scoreValue');
+    let current = 0;
+    const step = Math.max(1, Math.floor(target / 30));
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(interval);
+      }
+      scoreEl.textContent = current;
+    }, 30);
+  }
+
+  // ====== TUTUP MODAL ======
+  function closeResult() {
+    document.getElementById('resultModal').classList.remove('show');
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+
+  // ====== RESET QUIZ ======
+  function resetQuiz() {
+    if (!confirm('Yakin ingin mengulang dari awal? Semua jawaban akan dihapus.')) return;
+    document.getElementById('nama').value = '';
+    document.getElementById('kelas').value = '';
+    for (let i = 0; i < questions.length; i++) {
+      userAnswers[i] = null;
+      const card = document.getElementById(`q${i}`);
+      if (card) {
+        card.classList.remove('answered-correct', 'answered-wrong');
+        const expl = document.getElementById(`expl${i}`);
+        if (expl) {
+          expl.classList.remove('show');
+          expl.innerHTML = '';
+        }
+        const options = document.querySelectorAll(`#opts${i} .option`);
+        options.forEach(opt => {
+          opt.classList.remove('selected', 'correct', 'wrong', 'disabled');
+          opt.querySelector('.option-icon').textContent = '';
+        });
+      }
+    }
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ====== INIT ======
+  renderQuestions();
+  updateProgress();
+</script>
+
+</body>
+</html>
